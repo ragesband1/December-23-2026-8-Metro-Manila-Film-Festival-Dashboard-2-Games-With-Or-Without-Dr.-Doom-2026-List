@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 Metro Manila Film Festival Dashboard 2 Games With Or Without Dr. Doom 2026 List</title>
+  <style>
+    :root {
+      --bg-dark: #040610;
+      --panel-bg: rgba(10, 15, 32, 0.86);
+      --cyan: #00f7ff;
+      --green: #00ff88;
+      --purple: #b84dff;
+      --pink: #ff2e97;
+      --gold: #ffd447;
+      --doom: #39ff14;
+      --red: #ff3b3b;
+      --text: #eaf6ff;
+      --muted: #98b2d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #0b1938 0%, #040610 48%, #090414 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      perspective: 1400px;
+    }
+
+    /* Fullscreen FX Canvas (Aurora, Lightning, Meteors, Hamewave, Fireworks) */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Subtle VR Grid Backdrop */
+    .vr-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 247, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 77, 255, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(0, 247, 255, 0.12), rgba(184, 77, 255, 0.12), rgba(57, 255, 20, 0.08));
+      border: 1px solid rgba(0, 247, 255, 0.35);
+      box-shadow: 0 0 32px rgba(0, 247, 255, 0.16), inset 0 0 24px rgba(184, 77, 255, 0.12);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--cyan), var(--doom), var(--gold), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(0, 247, 255, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 900px;
+      margin: 0 auto 18px;
+    }
+
+    /* Top Control Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .neon-btn {
+      cursor: pointer;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 247, 255, 0.5);
+      background: rgba(8, 16, 36, 0.85);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.4px;
+      transition: all 2s ease;
+      box-shadow: 0 0 10px rgba(0, 247, 255, 0.18);
+    }
+
+    .neon-btn:hover {
+      background: rgba(0, 247, 255, 0.18);
+      border-color: var(--cyan);
+      color: #fff;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 0 16px var(--cyan),
+        0 0 36px rgba(0, 247, 255, 0.7),
+        0 0 60px rgba(184, 77, 255, 0.55);
+    }
+
+    .neon-btn.doom-btn:hover {
+      border-color: var(--doom);
+      box-shadow:
+        0 0 16px var(--doom),
+        0 0 38px rgba(57, 255, 20, 0.75),
+        0 0 62px rgba(0, 247, 255, 0.5);
+    }
+
+    .neon-btn.active {
+      background: linear-gradient(90deg, rgba(0, 247, 255, 0.28), rgba(184, 77, 255, 0.35));
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(255, 212, 71, 0.65);
+    }
+
+    /* Power FX Status Banner */
+    .fx-status {
+      text-align: center;
+      margin: 14px 0 22px;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+      min-height: 22px;
+      text-shadow: 0 0 12px rgba(255, 212, 71, 0.6);
+    }
+
+    /* Grouped Branches */
+    .branch-section {
+      margin-bottom: 30px;
+      background: var(--panel-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    .branch-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(0, 247, 255, 0.22);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .branch-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(0, 247, 255, 0.45);
+    }
+
+    .branch-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(184, 77, 255, 0.18);
+      border: 1px solid rgba(184, 77, 255, 0.5);
+      color: #f3d6ff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Table Wrapper */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      background: rgba(0, 247, 255, 0.08);
+      border-bottom: 1px solid rgba(0, 247, 255, 0.25);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.4s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(0, 247, 255, 0.05);
+    }
+
+    td {
+      padding: 14px;
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    /* Flexbox Title Button (Main Click Target) */
+    .flex-title-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(12, 24, 52, 0.95), rgba(28, 12, 48, 0.88));
+      border: 1px solid rgba(0, 247, 255, 0.35);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flex-title-card:hover {
+      transform: translateY(-2px) scale(1.015) rotateX(2deg);
+      border-color: var(--cyan);
+      box-shadow:
+        0 0 18px var(--cyan),
+        0 0 40px rgba(184, 77, 255, 0.7),
+        0 0 70px rgba(57, 255, 20, 0.45);
+    }
+
+    .flex-title-card[data-fx="doom"]:hover {
+      border-color: var(--doom);
+      box-shadow:
+        0 0 20px var(--doom),
+        0 0 45px rgba(57, 255, 20, 0.75),
+        0 0 75px rgba(255, 59, 59, 0.45);
+    }
+
+    .flex-title-card[data-fx="aurora"]:hover {
+      border-color: var(--green);
+      box-shadow:
+        0 0 20px var(--green),
+        0 0 45px rgba(0, 247, 255, 0.75),
+        0 0 75px rgba(184, 77, 255, 0.55);
+    }
+
+    .flex-title-card[data-fx="hamewave"]:hover {
+      border-color: var(--cyan);
+      box-shadow:
+        0 0 20px #00e5ff,
+        0 0 48px rgba(0, 123, 255, 0.85),
+        0 0 80px rgba(255, 255, 255, 0.55);
+    }
+
+    .flex-title-card[data-fx="meteor"]:hover {
+      border-color: var(--gold);
+      box-shadow:
+        0 0 20px var(--gold),
+        0 0 45px rgba(255, 46, 151, 0.75),
+        0 0 75px rgba(255, 59, 59, 0.6);
+    }
+
+    .card-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .card-pill {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(0, 247, 255, 0.16);
+      border: 1px solid rgba(0, 247, 255, 0.5);
+      color: var(--cyan);
+    }
+
+    .class-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 212, 71, 0.14);
+      border: 1px solid rgba(255, 212, 71, 0.4);
+      color: var(--gold);
+    }
+
+    .open-btn-mini {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 255, 136, 0.45);
+      background: rgba(0, 255, 136, 0.12);
+      color: #b8ffdc;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 2s ease;
+    }
+
+    .open-btn-mini:hover {
+      background: rgba(0, 255, 136, 0.28);
+      box-shadow: 0 0 18px var(--green), 0 0 36px rgba(0, 247, 255, 0.55);
+      color: #fff;
+    }
+
+    /* VR Dialog Portal Modal */
+    .portal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 12, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 5000;
+    }
+
+    .portal-backdrop.open {
+      display: flex;
+      animation: portalFadeIn 0.35s ease forwards;
+    }
+
+    @keyframes portalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .portal-dialog {
+      width: min(1220px, 96vw);
+      height: min(86vh, 860px);
+      background: linear-gradient(160deg, rgba(10, 18, 40, 0.98), rgba(16, 8, 30, 0.98));
+      border: 2px solid var(--cyan);
+      border-radius: 22px;
+      box-shadow:
+        0 0 35px rgba(0, 247, 255, 0.5),
+        0 0 80px rgba(184, 77, 255, 0.35),
+        inset 0 0 24px rgba(0, 247, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.95);
+      animation: dialogPop 0.35s ease forwards;
+    }
+
+    @keyframes dialogPop {
+      to { transform: scale(1); }
+    }
+
+    .portal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(0, 247, 255, 0.08);
+      border-bottom: 1px solid rgba(0, 247, 255, 0.35);
+    }
+
+    .portal-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .portal-info strong {
+      font-size: 1rem;
+      color: var(--cyan);
+    }
+
+    .portal-info span {
+      font-size: 0.76rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .portal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .portal-frame-wrap {
+      position: relative;
+      flex: 1;
+      background: #060913;
+    }
+
+    #portalIframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #0a0f1f;
+    }
+
+    .portal-footer {
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.45);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="vr-grid"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="container">
+    <header class="hero">
+      <h1>8 Metro Manila Film Festival Dashboard 2 Games With Or Without Dr. Doom 2026 List</h1>
+      <p>
+        I-hover ang bawat Flexbox Title para sa <strong>Aurora Borealis, Hamewave, Lightning Meteor & Prometheum Doom</strong> animations + sound effects. I-click ang title para bumukas ang <strong>VR In-Page Browser Portal</strong> na may AI multi-voice narration. I-click sa labas ng dialog box para magsara na may <strong>Fireworks Explosion!</strong>
+      </p>
+      <div class="controls">
+        <button id="toggleAudioBtn" class="neon-btn active">🔊 Audio SFX & Music: ON</button>
+        <button id="toggleVoiceBtn" class="neon-btn active">🗣️ AI Multi-Voices: ON</button>
+        <button id="toggleMusicBtn" class="neon-btn doom-btn">🎵 Start Synth BGM</button>
+        <button id="testFireworksBtn" class="neon-btn">🎆 Test Fireworks & Lightning</button>
+      </div>
+      <div id="fxStatus" class="fx-status">Ready — Hover or click any Flexbox Title to unleash portal FX!</div>
+    </header>
+
+    <main id="branchesContainer"></main>
+  </div>
+
+  <!-- VR PORTAL DIALOG BOX -->
+  <div id="portalBackdrop" class="portal-backdrop" aria-hidden="true">
+    <div id="portalDialog" class="portal-dialog" role="dialog" aria-modal="true">
+      <div class="portal-bar">
+        <div class="portal-info">
+          <strong id="portalTitle">Portal Title</strong>
+          <span id="portalUrl">https://...</span>
+        </div>
+        <div class="portal-actions">
+          <button id="reloadPortalBtn" class="neon-btn">🔄 Reload</button>
+          <button id="externalPortalBtn" class="neon-btn doom-btn">↗ Open Direct Tab</button>
+          <button id="closePortalBtn" class="neon-btn">✖ Close (Fireworks)</button>
+        </div>
+      </div>
+      <div class="portal-frame-wrap">
+        <iframe id="portalIframe" title="MMFF 2026 Portal Browser" allow="fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="portal-footer">
+        <span id="portalPersona">AI Narrator: Ready</span>
+        <span>Tip: Click anywhere outside this box to close with Fireworks! (If a site blocks iframe embedding, use "Open Direct Tab".)</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PORTAL DATA (GROUPED BY BRANCHES, CLASSES & DISTRIBUTORS)
+    // =========================================================================
+    const portalBranches = [
+      {
+        branchName: "Branch 1 — Core MMFF 2026 Dashboards & Master Editions",
+        distributor: "Distributor: RagesBand1 GitHub Pages Cinema Network",
+        badge: "Class A • Core Hubs",
+        items: [
+          {
+            title: "MMFF 2026 Dashboard Games (Main Hub)",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026-Dashboard-Games/",
+            classLabel: "Master Dashboard",
+            fx: "aurora",
+            persona: "Commander Nova (Cyberpunk Host)",
+            voicePitch: 1.05,
+            voiceRate: 1.02,
+            speech: "Opening MMFF 2026 Dashboard Games Main Hub. Aurora Borealis shields engaged."
+          },
+          {
+            title: "MMFF 2026 Complete Note-Up (From Start To End)",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026---COMPLETE-NOTE-UP---From-Start-To-End/",
+            classLabel: "Full Archive",
+            fx: "hamewave",
+            persona: "Archivist Aria (Data Narrator)",
+            voicePitch: 1.25,
+            voiceRate: 0.98,
+            speech: "Loading Complete Note-Up from start to end. Full timeline synced."
+          },
+          {
+            title: "MMFF 2026 Hub — Pinoy Cinema Edition",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026-Hub-Pinoy-Cinema-Edition/",
+            classLabel: "Pinoy Cinema Class",
+            fx: "meteor",
+            persona: "Direk Marco (Cinema Announcer)",
+            voicePitch: 0.9,
+            voiceRate: 1.0,
+            speech: "Welcome to the Pinoy Cinema Edition Hub. Lights, camera, action!"
+          }
+        ]
+      },
+      {
+        branchName: "Branch 2 — Dr. Doom Variant & Multiverse Crossover",
+        distributor: "Distributor: Latveria Doom Games Division (GitHub Pages)",
+        badge: "Class S • Doom Edition",
+        items: [
+          {
+            title: "Dr. Doom MMFF Games",
+            url: "https://ragesband1.github.io/December-23-2026-Dr.-Doom-MMFF-Games/",
+            classLabel: "Doom Exclusive",
+            fx: "doom",
+            persona: "Victor Von Doom (Mage Overlord)",
+            voicePitch: 0.65,
+            voiceRate: 0.88,
+            speech: "Kneel before the Prometheum power of Doctor Doom! Entering the MMFF Doom Arena."
+          },
+          {
+            title: "MMFF 2026 — WITH DOOM (DOOM GAMES)",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026---WITH-DOOM-DOOM-GAMES/",
+            classLabel: "With Doom Mode",
+            fx: "doom",
+            persona: "Sorcerer Kael (Doom Herald)",
+            voicePitch: 0.72,
+            voiceRate: 0.92,
+            speech: "With Doom mode activated. Lightning meteors and apocalyptic energy online."
+          },
+          {
+            title: "MMFF 2026 FINAL — 8 Playlist Games (Doom Toggle)",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026-FINAL---8-Playlist-Games-Doom-Toggle/",
+            classLabel: "Dual Toggle",
+            fx: "hamewave",
+            persona: "AI Matrix Zeta (Toggle Engine)",
+            voicePitch: 1.12,
+            voiceRate: 1.05,
+            speech: "Final 8 Playlist Games with Doom Toggle ready. Switch realities at will."
+          }
+        ]
+      },
+      {
+        branchName: "Branch 3 — Family-Only, Interactive Playlists & Base44 Cloud",
+        distributor: "Distributor: Family Cinema & Base44 Interactive Cloud",
+        badge: "Class B • Family & Cloud",
+        items: [
+          {
+            title: "MMFF 2026 — WITHOUT DOOM (Family Only)",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026---WITHOUT-DOOM---Family-Only/",
+            classLabel: "Family Safe",
+            fx: "aurora",
+            persona: "Ate Maya (Family Host)",
+            voicePitch: 1.32,
+            voiceRate: 1.0,
+            speech: "Family-Only edition without Doom is now open. Enjoy safe holiday games!"
+          },
+          {
+            title: "MMFF 2026 Interactive Playlist & Games Hub (Dec 25, 2026)",
+            url: "https://ragesband1.github.io/December-23-2026-MMFF-2026-Interactive-Playlist-And-Games-Hub-Dec-25-2026-/",
+            classLabel: "Christmas Hub",
+            fx: "meteor",
+            persona: "DJ Neo (Holiday Broadcaster)",
+            voicePitch: 1.08,
+            voiceRate: 1.06,
+            speech: "Merry Christmas! Launching the December 25 Interactive Playlist and Games Hub."
+          },
+          {
+            title: "Jovial Cine Verse Play (Base44 App Portal)",
+            url: "https://jovial-cine-verse-play.base44.app",
+            classLabel: "Base44 Cloud App",
+            fx: "aurora",
+            persona: "Orbit Prime (Cloud Guide)",
+            voicePitch: 0.96,
+            voiceRate: 1.0,
+            speech: "Connecting to Jovial Cine Verse Play on Base44 Cloud. Portal initialized."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. AUDIO ENGINE (PROCEDURAL WEB AUDIO SFX + SYNTH BGM)
+    // =========================================================================
+    let audioEnabled = true;
+    let voiceEnabled = true;
+    let audioCtx = null;
+    let bgmInterval = null;
+    let bgmPlaying = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playFXSound(type) {
+      if (!audioEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === "aurora") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.04);
+          gain.gain.setValueAtTime(0.001, now + i * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.04 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.5);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + i * 0.04);
+          osc.stop(now + i * 0.04 + 0.55);
+        });
+      } else if (type === "hamewave") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.38);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.48);
+      } else if (type === "meteor") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.35);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      } else if (type === "doom") {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(92, now);
+        osc.frequency.linearRampToValueAtTime(62, now + 0.42);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      } else if (type === "fireworks") {
+        for (let b = 0; b < 3; b++) {
+          const offset = b * 0.14;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220 + Math.random() * 500, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(45, now + offset + 0.25);
+          gain.gain.setValueAtTime(0.12, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.28);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.3);
+        }
+      }
+    }
+
+    function toggleBGM() {
+      const btn = document.getElementById("toggleMusicBtn");
+      if (bgmPlaying) {
+        clearInterval(bgmInterval);
+        bgmPlaying = false;
+        btn.classList.remove("active");
+        btn.textContent = "🎵 Start Synth BGM";
+        return;
+      }
+      getAudioCtx();
+      bgmPlaying = true;
+      btn.classList.add("active");
+      btn.textContent = "🔇 Stop Synth BGM";
+      const notes = [110, 130.81, 146.83, 164.81, 130.81, 110, 98, 123.47];
+      let step = 0;
+      bgmInterval = setInterval(() => {
+        if (!audioEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(notes[step % notes.length], ctx.currentTime);
+        gain.gain.setValueAtTime(0.03, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+        step++;
+      }, 360);
+    }
+
+    // =========================================================================
+    // 3. MULTI-PERSONA AI VOICE SYNTHESIS
+    // =========================================================================
+    function speakPersona(item) {
+      if (!voiceEnabled || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(item.speech);
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        const idx = Math.abs(item.title.length) % voices.length;
+        utter.voice = voices[idx];
+      }
+      utter.pitch = item.voicePitch || 1.0;
+      utter.rate = item.voiceRate || 1.0;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // 4. CANVAS FX ENGINE (AURORA, HAMEWAVE, METEOR, LIGHTNING, FIREWORKS)
+    // =========================================================================
+    const canvas = document.getElementById("fxCanvas");
+    const ctx2d = canvas.getContext("2d");
+    let particles = [];
+    let lightningBolts = [];
+    let auroraAlpha = 0;
+    let hamewaveAlpha = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function spawnFireworks(cx, cy, count = 90) {
+      const colors = ["#00f7ff", "#00ff88", "#ffd447", "#ff2e97", "#b84dff", "#39ff14", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
+        const speed = 2 + Math.random() * 7;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.015,
+          size: 2 + Math.random() * 3.5,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function spawnLightning() {
+      const x = Math.random() * canvas.width;
+      const points = [{ x, y: 0 }];
+      let currX = x;
+      let currY = 0;
+      while (currY < canvas.height) {
+        currX += (Math.random() - 0.5) * 90;
+        currY += 35 + Math.random() * 45;
+        points.push({ x: currX, y: currY });
+      }
+      lightningBolts.push({ points, life: 1 });
+    }
+
+    function triggerVisualFX(fxType, x = canvas.width / 2, y = canvas.height / 2) {
+      const status = document.getElementById("fxStatus");
+      if (fxType === "aurora") {
+        auroraAlpha = 0.7;
+        status.textContent = "🌌 FX: Aurora Borealis Wave Active";
+      } else if (fxType === "hamewave") {
+        hamewaveAlpha = 0.85;
+        status.textContent = "⚡ FX: Hamewave Energy Surge!";
+      } else if (fxType === "meteor") {
+        spawnFireworks(x, y, 45);
+        spawnLightning();
+        status.textContent = "☄️ FX: Lightning Meteor Strike!";
+      } else if (fxType === "doom") {
+        spawnLightning();
+        spawnLightning();
+        auroraAlpha = 0.55;
+        status.textContent = "🛡️ FX: Prometheum Doom Apocalyptic Power!";
+      } else if (fxType === "fireworks") {
+        spawnFireworks(x, y, 110);
+        spawnFireworks(canvas.width * 0.25, canvas.height * 0.35, 65);
+        spawnFireworks(canvas.width * 0.75, canvas.height * 0.35, 65);
+        spawnLightning();
+        status.textContent = "🎆 FX: Portal Closed — Fireworks Celebration!";
+      }
+    }
+
+    function animateFX() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Aurora Borealis ribbon
+      if (auroraAlpha > 0.01) {
+        const grad = ctx2d.createLinearGradient(0, 0, canvas.width, canvas.height * 0.55);
+        grad.addColorStop(0, `rgba(0,255,136,${auroraAlpha * 0.4})`);
+        grad.addColorStop(0.5, `rgba(0,247,255,${auroraAlpha * 0.45})`);
+        grad.addColorStop(1, `rgba(184,77,255,${auroraAlpha * 0.4})`);
+        ctx2d.fillStyle = grad;
+        ctx2d.fillRect(0, 0, canvas.width, canvas.height * 0.45);
+        auroraAlpha *= 0.96;
+      }
+
+      // Hamewave horizontal beam
+      if (hamewaveAlpha > 0.01) {
+        const cy = canvas.height * 0.5;
+        ctx2d.fillStyle = `rgba(0, 229, 255, ${hamewaveAlpha * 0.35})`;
+        ctx2d.fillRect(0, cy - 32, canvas.width, 64);
+        ctx2d.fillStyle = `rgba(255, 255, 255, ${hamewaveAlpha * 0.55})`;
+        ctx2d.fillRect(0, cy - 10, canvas.width, 20);
+        hamewaveAlpha *= 0.93;
+      }
+
+      // Lightning Bolts
+      for (let i = lightningBolts.length - 1; i >= 0; i--) {
+        const b = lightningBolts[i];
+        ctx2d.strokeStyle = `rgba(190, 255, 255, ${b.life})`;
+        ctx2d.lineWidth = 3;
+        ctx2d.beginPath();
+        b.points.forEach((p, idx) => (idx === 0 ? ctx2d.moveTo(p.x, p.y) : ctx2d.lineTo(p.x, p.y)));
+        ctx2d.stroke();
+        b.life -= 0.06;
+        if (b.life <= 0) lightningBolts.splice(i, 1);
+      }
+
+      // Fireworks Particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx2d.globalAlpha = p.life;
+        ctx2d.fillStyle = p.color;
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx2d.fill();
+      }
+      ctx2d.globalAlpha = 1;
+      requestAnimationFrame(animateFX);
+    }
+    animateFX();
+
+    // =========================================================================
+    // 5. RENDER GROUPED BRANCHES & TABLE
+    // =========================================================================
+    const branchesContainer = document.getElementById("branchesContainer");
+
+    portalBranches.forEach((branch) => {
+      const section = document.createElement("section");
+      section.className = "branch-section";
+
+      section.innerHTML = `
+        <div class="branch-header">
+          <div>
+            <div class="branch-title">${branch.branchName}</div>
+            <div style="font-size:0.82rem;color:#98b2d4;margin-top:3px;">${branch.distributor}</div>
+          </div>
+          <span class="branch-badge">${branch.badge}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:52%;">Flexbox Title (Click to Open Portal)</th>
+                <th style="width:18%;">Class / Mode</th>
+                <th style="width:16%;">AI Voice Persona</th>
+                <th style="width:14%;">Direct Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      `;
+
+      const tbody = section.querySelector("tbody");
+      branch.items.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <button class="flex-title-card" data-fx="${item.fx}">
+              <div class="card-left">
+                <span class="card-name">${item.title}</span>
+                <span class="card-sub">${item.url}</span>
+              </div>
+              <span class="card-pill">OPEN VR</span>
+            </button>
+          </td>
+          <td><span class="class-tag">${item.classLabel}</span></td>
+          <td style="font-size:0.82rem;color:#cfe7ff;">${item.persona}</td>
+          <td><button class="open-btn-mini">↗ New Tab</button></td>
+        `;
+
+        const titleBtn = tr.querySelector(".flex-title-card");
+        titleBtn.addEventListener("mouseenter", (e) => {
+          playFXSound(item.fx);
+          triggerVisualFX(item.fx, e.clientX, e.clientY);
+        });
+        titleBtn.addEventListener("click", (e) => {
+          playFXSound(item.fx);
+          triggerVisualFX(item.fx, e.clientX, e.clientY);
+          speakPersona(item);
+          openPortalDialog(item);
+        });
+
+        const miniBtn = tr.querySelector(".open-btn-mini");
+        miniBtn.addEventListener("click", () => {
+          playFXSound(item.fx);
+          window.open(item.url, "_blank", "noopener,noreferrer");
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      branchesContainer.appendChild(section);
+    });
+
+    // =========================================================================
+    // 6. VR DIALOG PORTAL LOGIC (CLICK OUTSIDE -> FIREWORKS CLOSE)
+    // =========================================================================
+    const backdrop = document.getElementById("portalBackdrop");
+    const dialog = document.getElementById("portalDialog");
+    const iframe = document.getElementById("portalIframe");
+    const portalTitle = document.getElementById("portalTitle");
+    const portalUrl = document.getElementById("portalUrl");
+    const portalPersona = document.getElementById("portalPersona");
+    let currentUrl = "";
+
+    function openPortalDialog(item) {
+      currentUrl = item.url;
+      portalTitle.textContent = item.title;
+      portalUrl.textContent = item.url;
+      portalPersona.textContent = `AI Narrator: ${item.persona}`;
+      iframe.src = item.url;
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closePortalDialog(cx = canvas.width / 2, cy = canvas.height / 2) {
+      if (!backdrop.classList.contains("open")) return;
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      iframe.src = "about:blank";
+      playFXSound("fireworks");
+      triggerVisualFX("fireworks", cx, cy);
+    }
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) {
+        closePortalDialog(e.clientX, e.clientY);
+      }
+    });
+
+    dialog.addEventListener("click", (e) => e.stopPropagation());
+
+    document.getElementById("closePortalBtn").addEventListener("click", (e) => {
+      closePortalDialog(e.clientX, e.clientY);
+    });
+
+    document.getElementById("reloadPortalBtn").addEventListener("click", () => {
+      if (currentUrl) {
+        iframe.src = currentUrl;
+        playFXSound("aurora");
+      }
+    });
+
+    document.getElementById("externalPortalBtn").addEventListener("click", () => {
+      if (currentUrl) {
+        window.open(currentUrl, "_blank", "noopener,noreferrer");
+      }
+    });
+
+    // Top Buttons
+    document.getElementById("toggleAudioBtn").addEventListener("click", (e) => {
+      audioEnabled = !audioEnabled;
+      e.target.classList.toggle("active", audioEnabled);
+      e.target.textContent = audioEnabled ? "🔊 Audio SFX & Music: ON" : "🔇 Audio SFX & Music: OFF";
+    });
+
+    document.getElementById("toggleVoiceBtn").addEventListener("click", (e) => {
+      voiceEnabled = !voiceEnabled;
+      e.target.classList.toggle("active", voiceEnabled);
+      e.target.textContent = voiceEnabled ? "🗣️ AI Multi-Voices: ON" : "🤫 AI Multi-Voices: OFF";
+      if (!voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("toggleMusicBtn").addEventListener("click", toggleBGM);
+
+    document.getElementById("testFireworksBtn").addEventListener("click", (e) => {
+      playFXSound("fireworks");
+      triggerVisualFX("fireworks", e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
